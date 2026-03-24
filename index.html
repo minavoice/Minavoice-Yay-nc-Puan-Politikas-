@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinaVoice | Yayıncı Puan Politikası</title>
+    <style>
+        :root {
+            --mavi: #00d2ff;
+            --koyu-mavi: #3a7bd5;
+            --arka-plan: #0f0c29;
+            --altin: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #302b63, #24243e, #0f0c29);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1000px;
+            margin-bottom: 50px;
+        }
+
+        .header-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid var(--mavi);
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+
+        h1 { margin: 0; color: var(--mavi); text-transform: uppercase; font-size: 1.8rem; letter-spacing: 1px; }
+
+        .table-wrapper {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: var(--koyu-mavi);
+            color: white;
+            padding: 20px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: rgba(0, 210, 255, 0.08); transition: 0.3s; }
+
+        .highlight-gold { color: var(--altin); font-weight: 800; }
+        .highlight-cyan { color: var(--mavi); font-weight: 700; }
+
+        @media (max-width: 600px) {
+            th, td { padding: 12px 8px; font-size: 0.85rem; }
+            h1 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h1>MinaVoice Yayıncı Puan Politikası - Türkiye</h1>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Seviye</th>
+                    <th>Yayıncı Puanı</th>
+                    <th>Oran</th>
+                    <th>Coin Bonusu ($)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>100K</td><td>1%</td><td class="highlight-gold">1.000</td></tr>
+                <tr><td>2</td><td>200K</td><td>1%</td><td class="highlight-gold">2.000</td></tr>
+                <tr><td>3</td><td>500K</td><td>1%</td><td class="highlight-gold">5.000</td></tr>
+                <tr><td>4</td><td>1M</td><td>1%</td><td class="highlight-gold">10.000</td></tr>
+                <tr><td>5</td><td>2M</td><td>1%</td><td class="highlight-gold">20.000</td></tr>
+                <tr><td>6</td><td>5M</td><td>1%</td><td class="highlight-gold">50.000</td></tr>
+                <tr><td>7</td><td>10M</td><td class="highlight-cyan">2%</td><td class="highlight-gold">200.000</td></tr>
+                <tr><td>8</td><td>20M</td><td class="highlight-cyan">2%</td><td class="highlight-gold">400.000</td></tr>
+                <tr><td>9</td><td>40M</td><td class="highlight-cyan">2%</td><td class="highlight-gold">800.000</td></tr>
+                <tr><td>10</td><td>80M</td><td class="highlight-cyan">3%</td><td class="highlight-gold">2.400.000</td></tr>
+                <tr><td>11</td><td>100M</td><td class="highlight-cyan">3%</td><td class="highlight-gold">3.000.000</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
