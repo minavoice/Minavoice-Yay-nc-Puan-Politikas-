@@ -10,6 +10,7 @@
             --koyu-mavi: #3a7bd5;
             --arka-plan: #0f0c29;
             --altin: #ffd700;
+            --kirmizi: #e30a17;
         }
 
         body {
@@ -20,15 +21,16 @@
             font-family: 'Segoe UI', sans-serif;
             display: flex;
             justify-content: center;
-            padding-top: 50px;
+            min-height: 100vh;
         }
 
         .container {
             width: 95%;
             max-width: 1000px;
-            margin-bottom: 50px;
+            padding: 50px 0;
         }
 
+        /* Header Tasarımı */
         .header-box {
             text-align: center;
             background: rgba(255, 255, 255, 0.05);
@@ -41,46 +43,85 @@
 
         h1 { margin: 0; color: var(--mavi); text-transform: uppercase; font-size: 1.8rem; letter-spacing: 1px; }
 
+        /* Tablo Tasarımı */
         .table-wrapper {
             background: rgba(0, 0, 0, 0.7);
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 50px;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: center;
-        }
-
-        th {
-            background: var(--koyu-mavi);
-            color: white;
-            padding: 20px;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        td {
-            padding: 15px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 1.1rem;
-            font-weight: 500;
-        }
-
-        tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
-        tr:last-child td { border-bottom: none; }
+        table { width: 100%; border-collapse: collapse; text-align: center; }
+        th { background: var(--koyu-mavi); color: white; padding: 20px; font-size: 1rem; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 1.1rem; }
         tr:hover { background: rgba(0, 210, 255, 0.08); transition: 0.3s; }
 
         .highlight-gold { color: var(--altin); font-weight: 800; }
         .highlight-cyan { color: var(--mavi); font-weight: 700; }
 
+        /* PATLAYAN 3D İLETİŞİM KUTUSU */
+        .contact-card-3d {
+            margin: 40px auto;
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px solid var(--kirmizi);
+            border-radius: 25px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            text-align: center;
+            position: relative;
+            /* TÜM KARENİN PATLAMA EFEKTİ */
+            animation: boxBlast 1.5s infinite ease-in-out;
+            box-shadow: 0 0 20px rgba(227, 10, 23, 0.5);
+        }
+
+        .alert-icon-3d {
+            width: 60px; height: 60px;
+            background: var(--kirmizi);
+            color: white;
+            border-radius: 50%;
+            font-size: 40px; font-weight: 900;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 15px white;
+            animation: pulseIcon 0.8s infinite alternate;
+        }
+
+        .contact-title { font-size: 1.4rem; font-weight: 800; margin: 0; color: white; }
+        
+        .id-highlight {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid var(--altin);
+            color: var(--altin);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        /* ANİMASYONLAR */
+        @keyframes boxBlast {
+            0% { transform: scale(1); border-color: var(--kirmizi); box-shadow: 0 0 10px rgba(227, 10, 23, 0.4); }
+            50% { transform: scale(1.05); border-color: #fff; box-shadow: 0 0 40px rgba(227, 10, 23, 1), inset 0 0 20px rgba(255,255,255,0.2); }
+            100% { transform: scale(1); border-color: var(--kirmizi); box-shadow: 0 0 10px rgba(227, 10, 23, 0.4); }
+        }
+
+        @keyframes pulseIcon {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        /* Mobil Uyumluluk */
         @media (max-width: 600px) {
-            th, td { padding: 12px 8px; font-size: 0.85rem; }
+            th, td { padding: 10px; font-size: 0.85rem; }
             h1 { font-size: 1.2rem; }
+            .contact-title { font-size: 1rem; }
+            .id-highlight { font-size: 1.2rem; }
         }
     </style>
 </head>
@@ -98,7 +139,7 @@
                     <th>Seviye</th>
                     <th>Yayıncı Puanı</th>
                     <th>Oran</th>
-                    <th>Coin Bonusu ($)</th>
+                    <th>Coins Bonusu (🪙)</th>
                 </tr>
             </thead>
             <tbody>
@@ -116,7 +157,14 @@
             </tbody>
         </table>
     </div>
+
+    <div class="contact-card-3d">
+        <div class="alert-icon-3d">!</div>
+        <h3 class="contact-title">HERHANGİ BİR SORUNUNUZ İÇİN İLETİŞİM ID</h3>
+        <div class="id-highlight">[ TR01 ]</div>
+    </div>
 </div>
 
 </body>
 </html>
+
